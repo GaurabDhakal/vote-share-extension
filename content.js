@@ -24,9 +24,9 @@
     }
 
     function parseNepaliNumber(str) {
-        const normalized = nepToEng(str).replace(/,/g, "").trim();
+        const normalized = nepToEng(str).replaceAll(',', "").trim();
         const num = Number(normalized);
-        return Number.isFinite(num) ? num : NaN;
+        return Number.isFinite(num) ? num : Number.NaN;
     }
 
     function formatPercent(value) {
@@ -41,7 +41,7 @@
 
     function getTotalVotes() {
         const totalEl = getTotalVotesElement();
-        if (!totalEl) return NaN;
+        if (!totalEl) return Number.NaN;
         return parseNepaliNumber(totalEl.textContent);
     }
 
